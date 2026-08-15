@@ -98,13 +98,6 @@ git init
 git add .
 git commit -m "Credit card fraud detection: RandomForest + SMOTE + Flask app"
 git branch -M main
-git remote add origin https://github.com/tkp278/credit-card-fraud-detection.git
+detection.git
 git push -u origin main
 ```
-
-## Notes for the internship write-up
-
-- Imbalanced classification: **why accuracy is misleading** and precision/recall/ROC-AUC matter more.
-- **SMOTE** applied only to training data (never test data) to avoid data leakage.
-- Model choice: RandomForest is a strong, explainable baseline; mention that XGBoost or a
-  simple neural net are natural next steps if asked to extend it.
