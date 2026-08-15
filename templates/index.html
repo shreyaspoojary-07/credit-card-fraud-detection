@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Credit Card Fraud Detector</title>
+<style>
+  :root { --accent:#2563eb; --danger:#dc2626; --ok:#16a34a; --bg:#0f172a; --card:#1e293b; --text:#e2e8f0; --muted:#94a3b8; }
+  * { box-sizing: border-box; }
+  body { font-family: 'Segoe UI', system-ui, sans-serif; background: var(--bg); color: var(--text); margin:0; padding:0; }
+  .wrap { max-width: 520px; margin: 60px auto; padding: 0 20px; }
+  h1 { font-size: 1.6rem; margin-bottom: 4px; }
+  p.subtitle { color: var(--muted); margin-top:0; margin-bottom: 24px; }
+  .card { background: var(--card); border-radius: 12px; padding: 28px; box-shadow: 0 4px 20px rgba(0,0,0,0.3); }
+  label { display:block; margin-bottom: 6px; font-size: 0.9rem; color: var(--muted); }
+  input[type=number] { width:100%; padding: 10px 12px; border-radius: 8px; border: 1px solid #334155; background:#0f172a; color:var(--text); margin-bottom:18px; font-size:1rem; }
+  .checkbox-row { display:flex; align-items:center; gap:8px; margin-bottom:22px; }
+  button { width:100%; padding: 12px; border:none; border-radius: 8px; background: var(--accent); color:white; font-size:1rem; font-weight:600; cursor:pointer; }
+  button:hover { background:#1d4ed8; }
+  .result { margin-top: 22px; padding: 16px; border-radius: 10px; font-weight:600; text-align:center; }
+  .fraud { background: rgba(220,38,38,0.15); border:1px solid var(--danger); color:#fca5a5; }
+  .legit { background: rgba(22,163,74,0.15); border:1px solid var(--ok); color:#86efac; }
+  .proba { display:block; font-weight:400; color: var(--muted); margin-top:4px; font-size:0.9rem; }
+  footer { margin-top:20px; text-align:center; color:var(--muted); font-size:0.8rem; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>💳 Credit Card Fraud Detector</h1>
+  <p class="subtitle">RandomForest model trained on transaction features (demo)</p>
+  <div class="card">
+    <form method="POST">
+      <label for="amount">Transaction Amount ($)</label>
+      <input type="number" step="0.01" name="amount" id="amount" value="150.00" required>
+
+      <label for="time">Transaction Time (seconds since first txn)</label>
+      <input type="number" name="time" id="time" value="50000" required>
+
+      <div class="checkbox-row">
+        <input type="checkbox" name="simulate_fraud" id="simulate_fraud">
+        <label for="simulate_fraud" style="margin:0;">Simulate a suspicious pattern (demo only)</label>
+      </div>
+
+      <button type="submit">Check Transaction</button>
+    </form>
+
+    {% if result %}
+      {% if result.error %}
+        <div class="result fraud">Error: {{ result.error }}</div>
+      {% else %}
+        <div class="result {{ 'fraud' if result.is_fraud else 'legit' }}">
+          {{ result.prediction }}
+          <span class="proba">Fraud probability: {{ result.probability }}%</span>
+        </div>
+      {% endif %}
+    {% endif %}
+  </div>
+  <footer>POST /api/predict also available for JSON requests</footer>
+</div>
+</body>
+</html>
